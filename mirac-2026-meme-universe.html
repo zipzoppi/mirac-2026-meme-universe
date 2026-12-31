@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIRAC SARICICEK — 2026 Dünya Meme Evreni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+:root {
+  --bg: #070711;
+  --bg-card: rgba(18, 19, 36, 0.84);
+  --bg-card-hover: rgba(27, 29, 54, 0.96);
+  --border: rgba(255, 255, 255, 0.11);
+  --text: #f5f7ff;
+  --muted: #a1a8c5;
+  --cyan: #00f5d4;
+  --pink: #ff2e93;
+  --purple: #8b5cf6;
+  --gold: #ffd166;
+  --lime: #a3ff12;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+#chaos-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.chaos-sticker {
+  position: absolute;
+  font-size: 2rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(12, 14, 28, 0.82);
+  border: 1px solid rgba(0, 245, 212, 0.45);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  animation: chaosFloat linear forwards;
+  white-space: nowrap;
+}
+
+@keyframes chaosFloat {
+  0% {
+    transform: translateY(105vh) rotate(-12deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-15vh) rotate(18deg) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Top Ticker */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #ff2e93, #8b5cf6, #00f5d4);
+  color: #05050b;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 7px 0;
+  position: relative;
+  z-index: 30;
+}
+
+.ticker {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  animation: tickerScroll 28s linear infinite;
+}
+
+.ticker span {
+  white-space: nowrap;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Sticky Top Nav */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 28px;
+  background: rgba(7, 7, 17, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  color: #05050b;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--cyan), #38bdf8);
+  color: #060812;
+  box-shadow: 0 0 24px rgba(0, 245, 212, 0.35);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn-aura {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff;
+  box-shadow: 0 0 24px rgba(255, 46, 147, 0.35);
+}
+
+.btn-chaos {
+  background: rgba(255, 209, 102, 0.14);
+  border-color: rgba(255, 209, 102, 0.45);
+  color: var(--gold);
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+
+.btn-chaos.active {
+  background: var(--gold);
+  color: #070711;
+  box-shadow: 0 0 20px rgba(255, 209, 102, 0.55);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: rgba(0, 245, 212, 0.45);
+  color: var(--cyan);
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+/* HERO SECTION WITH MIRAC SARICICEK AT CENTER */
+.hero-section {
+  position: relative;
+  min-height: 88vh;
+  display: grid;
+  place-items: center;
+  padding: 60px 20px;
+  overflow: hidden;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.orbit-outer {
+  width: min(820px, 92vw);
+  height: min(820px, 92vw);
+  animation: spinSlow 46s linear infinite;
+}
+
+.orbit-inner {
+  width: min(560px, 72vw);
+  height: min(560px, 72vw);
+  border-color: rgba(0, 245, 212, 0.22);
+  animation: spinSlowReverse 32s linear infinite;
+}
+
+.orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 17, 34, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.orbit-outer .orbit-item {
+  transform: rotate(calc(var(--i) * 45deg)) translateX(min(410px, 46vw)) rotate(calc(var(--i) * -45deg));
+}
+
+.orbit-inner .orbit-item {
+  transform: rotate(calc(var(--i) * 90deg)) translateX(min(280px, 36vw)) rotate(calc(var(--i) * -90deg));
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinSlowReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.center-core {
+  position: relative;
+  z-index: 5;
+  max-width: 720px;
+  text-align: center;
+  padding: 40px 32px;
+  border-radius: 28px;
+  background: radial-gradient(circle at top, rgba(139, 92, 246, 0.22), rgba(10, 12, 26, 0.92));
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  box-shadow:
+    0 0 60px rgba(139, 92, 246, 0.25),
+    0 0 110px rgba(0, 245, 212, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px);
+}
+
+.year-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 245, 212, 0.12);
+  border: 1px solid rgba(0, 245, 212, 0.38);
+  color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.mirac-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 6.8vw, 4.7rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #ffffff, var(--cyan), var(--pink), var(--gold), #ffffff);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+  text-shadow: 0 0 36px rgba(0, 245, 212, 0.2);
+  margin-bottom: 16px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 0 auto 22px;
+}
+
+.countdown-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 22px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  margin-bottom: 24px;
+}
+
+.countdown-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.countdown-digits {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* SECTIONS */
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.section-head h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+}
+
+.archive-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-wrap input {
+  width: min(340px, 80vw);
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 17, 34, 0.85);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-wrap input:focus {
+  border-color: var(--cyan);
+}
+
+/* Category Tabs */
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  color: #05050b;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+/* Live Panel */
+.live-panel {
+  margin-bottom: 32px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: rgba(0, 245, 212, 0.06);
+  border: 1px solid rgba(0, 245, 212, 0.3);
+}
+
+.live-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Meme Grid & Cards */
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 20px;
+}
+
+.meme-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.meme-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 245, 212, 0.5);
+  background: var(--bg-card-hover);
+}
+
+.meme-art {
+  height: 170px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.meme-art-emoji {
+  font-size: 3.7rem;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  transition: transform 0.25s ease;
+}
+
+.meme-card:hover .meme-art-emoji {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.meme-art-caption {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.42);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.meme-live-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.meme-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.meme-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.22);
+  color: #d8b4fe;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+.year-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+.meme-content h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.meme-content p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+.meme-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.82rem;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+}
+
+.empty-state p {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+/* STUDIO */
+.studio-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.studio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(7, 7, 17, 0.85);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+
+.studio-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.studio-preview {
+  display: flex;
+  justify-content: center;
+}
+
+#meme-canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* SOUNDBOARD */
+.sound-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
+}
+
+.sound-btn {
+  padding: 18px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.2s, background 0.2s;
+}
+
+.sound-btn:hover {
+  border-color: var(--pink);
+  background: rgba(255, 46, 147, 0.14);
+  transform: translateY(-2px);
+}
+
+.sound-btn:active {
+  transform: scale(0.96);
+}
+
+/* TIMELINE */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.tl-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.tl-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.tl-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.tl-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 10, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #101225;
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  border-radius: 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.modal-visual {
+  height: 200px;
+  display: grid;
+  place-items: center;
+  font-size: 4.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-desc {
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.modal-lore-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.modal-lore-box strong {
+  color: var(--cyan);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 32px 20px 46px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 820px) {
+  .top-nav {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+  .orbit-outer {
+    width: 340px;
+    height: 340px;
+  }
+  .orbit-inner {
+    display: none;
+  }
+  .orbit-outer .orbit-item {
+    transform: rotate(calc(var(--i) * 45deg)) translateX(170px) rotate(calc(var(--i) * -45deg));
+    font-size: 0.72rem;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Animated cosmic / cyber-2026 canvas background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating chaotic meme stickers layer -->
+  <div id="chaos-layer" aria-hidden="true"></div>
+
+  <!-- Top Ticker: 2026 Breaking Meme News -->
+  <div class="ticker-wrap" role="marquee" aria-label="2026 Meme Haber Bandı">
+    <div class="ticker">
+      <span>🔥 2026 SON DAKİKA: MIRAC SARICICEK EVRENİN MERKEZİNE YERLEŞTİRİLDİ</span>
+      <span>⚡ GTA VI BEKLEYİŞİ &amp; 2026 OYUN MEMELERİ ARŞİVLENDİ</span>
+      <span>🧠 BRAINROT + KLASİKLER + TÜRK MEMELERİ TEK ÇATI ALTINDA</span>
+      <span>🚀 2026 → 2027 YILBAŞI ÖZEL: +9999 AURA YÜKLENDİ</span>
+      <span>🐱 OIIA OIIA KEDİ HALA DÖNÜYOR</span>
+      <span>🤖 YAPAY ZEKA MEMELERİ KONTROLDEN ÇIKTI</span>
+      <span>🔥 2026 SON DAKİKA: MIRAC SARICICEK EVRENİN MERKEZİNE YERLEŞTİRİLDİ</span>
+      <span>⚡ GTA VI BEKLEYİŞİ &amp; 2026 OYUN MEMELERİ ARŞİVLENDİ</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="brand-badge">2026</span>
+      <span class="brand-name">MEME EVRENİ</span>
+    </div>
+    <nav class="nav-links" aria-label="Ana Menü">
+      <a href="#hero">Merkez</a>
+      <a href="#archive">Tüm Memeler</a>
+      <a href="#studio">Meme Yap</a>
+      <a href="#soundboard">Ses Paneli</a>
+      <a href="#timeline">2026 Zaman Tüneli</a>
+    </nav>
+    <div class="nav-actions">
+      <a
+        href="mirac-2026-meme-universe.html"
+        download="mirac-2026-meme-universe.html"
+        class="btn btn-outline btn-small"
+        title="Tek dosya olarak indir (çift tıklayıp açılabilir)"
+      >
+        📥 HTML İndir
+      </a>
+      <button id="chaos-btn" class="btn btn-chaos" type="button" title="Ekrana rastgele memeler fırlat">
+        🌪️ Kaos Modu: <span id="chaos-state">KAPALI</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO: MIRAC SARICICEK IN THE EXACT CENTER -->
+  <main>
+    <section id="hero" class="hero-section">
+      <!-- Orbiting meme badges around Mirac Saricicek -->
+      <div class="orbit-ring orbit-outer" aria-hidden="true">
+        <span class="orbit-item" style="--i:0">🐸 Pepe</span>
+        <span class="orbit-item" style="--i:1">🐕 Doge</span>
+        <span class="orbit-item" style="--i:2">🗿 Chad</span>
+        <span class="orbit-item" style="--i:3">🐱 OIIA</span>
+        <span class="orbit-item" style="--i:4">😎 Chill Guy</span>
+        <span class="orbit-item" style="--i:5">🔥 This is Fine</span>
+        <span class="orbit-item" style="--i:6">📈 Stonks</span>
+        <span class="orbit-item" style="--i:7">🤖 AI 2026</span>
+      </div>
+
+      <div class="orbit-ring orbit-inner" aria-hidden="true">
+        <span class="orbit-item" style="--i:0">🇹🇷 Aynen Kanka</span>
+        <span class="orbit-item" style="--i:1">🎮 GTA VI</span>
+        <span class="orbit-item" style="--i:2">✨ +1000 Aura</span>
+        <span class="orbit-item" style="--i:3">🦈 Tralalero</span>
+      </div>
+
+      <!-- Centerpiece Card -->
+      <div class="center-core">
+        <div class="year-pill">✦ 2026 DÜNYA MEME ANSİKLOPEDİSİ ✦</div>
+        <h1 class="mirac-title" data-text="MIRAC SARICICEK">
+          MIRAC SARICICEK
+        </h1>
+        <p class="hero-sub">
+          Dünyadaki tüm memeler, her türden efsane, 2026 trendleri, Türk mizahı,
+          klasikler ve internet kültürü tek bir merkezde dönüyor.
+        </p>
+
+        <!-- Live 2026 -> 2027 Countdown -->
+        <div class="countdown-box" aria-label="2027 Yılbaşı Sayacı">
+          <div class="countdown-label">2026 → 2027 GERİ SAYIM</div>
+          <div id="countdown-timer" class="countdown-digits">--:--:--</div>
+        </div>
+
+        <div class="hero-cta">
+          <button id="random-meme-btn" class="btn btn-primary" type="button">
+            🎲 Bana Rastgele Meme At
+          </button>
+          <a href="#archive" class="btn btn-secondary">
+            🌍 Tüm Memeleri Keşfet (<span id="total-count">0</span>+)
+          </a>
+          <button id="aura-boost-btn" class="btn btn-aura" type="button">
+            ✨ Aura Bas (<span id="aura-score">2026</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE / ALL MEMES -->
+    <section id="archive" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">HER TÜRDEN NE VARSA</span>
+          <h2>Dünya Meme Arşivi</h2>
+        </div>
+        <div class="archive-controls">
+          <div class="search-wrap">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Meme ara... (örn: kedi, aura, gta, türk, pepe, 2026)"
+              aria-label="Meme ara"
+            />
+          </div>
+          <button id="fetch-live-btn" class="btn btn-outline" type="button">
+            🌐 Canlı İnternet Memesi Çek
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Meme Kategorileri">
+        <button class="tab active" data-cat="all" type="button">🌍 Tümü</button>
+        <button class="tab" data-cat="2026" type="button">🚀 2026 Trendleri</button>
+        <button class="tab" data-cat="turk" type="button">🇹🇷 Türk Memeleri</button>
+        <button class="tab" data-cat="classic" type="button">🏛️ Klasikler &amp; OG</button>
+        <button class="tab" data-cat="brainrot" type="button">🧠 Brainrot &amp; Gen-Z</button>
+        <button class="tab" data-cat="gaming" type="button">🎮 Gaming &amp; AI/Tech</button>
+        <button class="tab" data-cat="animal" type="button">🐱 Hayvanlar</button>
+        <button class="tab" data-cat="anime" type="button">⚡ Anime &amp; Pop Kültür</button>
+      </div>
+
+      <!-- Live API Memes Container (hidden until fetched) -->
+      <div id="live-memes-panel" class="live-panel hidden">
+        <div class="live-panel-head">
+          <h3>🌐 Canlı Reddit / İnternet Memeleri</h3>
+          <button id="close-live-btn" class="btn btn-small" type="button">Kapat</button>
+        </div>
+        <div id="live-memes-grid" class="meme-grid"></div>
+      </div>
+
+      <!-- Main Curated Meme Grid -->
+      <div id="meme-grid" class="meme-grid" aria-live="polite"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p>😵 Bu aramaya uygun meme bulunamadı kanka. Aramayı temizleyip tekrar dene!</p>
+        <button id="reset-filter-btn" class="btn btn-secondary" type="button">Filtreyi Sıfırla</button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MEME STUDIO -->
+    <section id="studio" class="section studio-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">KENDİ MEMENİ ÜRET</span>
+          <h2>2026 Meme Stüdyosu</h2>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <div class="studio-controls">
+          <label class="field">
+            <span>Şablon Seç</span>
+            <select id="template-select">
+              <option value="mirac">👑 Mirac Saricicek Merkez</option>
+              <option value="stonks">📈 Stonks 2026</option>
+              <option value="fine">🔥 This is Fine (2026 Edition)</option>
+              <option value="chad">🗿 Gigachad Onayı</option>
+              <option value="cat">🐱 OIIA Dönen Kedi</option>
+              <option value="brainrot">🧠 +10000 Aura</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Üst Yazı</span>
+            <input id="top-text-input" type="text" value="2026 BİTERKEN BEN:" maxlength="60" />
+          </label>
+
+          <label class="field">
+            <span>Alt Yazı</span>
+            <input id="bottom-text-input" type="text" value="MIRAC SARICICEK +9999 AURA" maxlength="60" />
+          </label>
+
+          <div class="studio-btns">
+            <button id="download-meme-btn" class="btn btn-primary" type="button">
+              💾 PNG İndir
+            </button>
+            <button id="randomize-caption-btn" class="btn btn-secondary" type="button">
+              🎲 Rastgele Yazı
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-preview">
+          <canvas id="meme-canvas" width="560" height="420"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUNDBOARD -->
+    <section id="soundboard" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">WEB AUDIO EFEKT PANELİ</span>
+          <h2>2026 Meme Ses Paneli</h2>
+        </div>
+      </div>
+
+      <div class="sound-grid">
+        <button class="sound-btn" data-sound="boom" type="button">💥 Vine Boom</button>
+        <button class="sound-btn" data-sound="aura" type="button">✨ +1000 Aura</button>
+        <button class="sound-btn" data-sound="bruh" type="button">🗿 Bruh / Sad Trombone</button>
+        <button class="sound-btn" data-sound="airhorn" type="button">📢 MLG Airhorn</button>
+        <button class="sound-btn" data-sound="oiia" type="button">🐱 OIIA Spin</button>
+        <button class="sound-btn" data-sound="levelup" type="button">🚀 2026 Level Up</button>
+      </div>
+    </section>
+
+    <!-- 2026 TIMELINE -->
+    <section id="timeline" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">BİR YILIN ÖZETİ</span>
+          <h2>2026 Meme Zaman Tüneli</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">OCAK - MART 2026</div>
+          <div class="tl-card">
+            <h3>🧠 İtalyan Brainrot &amp; OIIA Kedi Çağı</h3>
+            <p>Tralalero Tralala, Tung Tung Sahur ve sonsuza dek dönen OIIA kedisi interneti ele geçirdi.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">NİSAN - HAZİRAN 2026</div>
+          <div class="tl-card">
+            <h3>🤖 Her Şey Yapay Zeka Oldu Memeleri</h3>
+            <p>"Bu gerçek mi yoksa AI mı?" şüphesi, prompt mühendisi şakaları ve robot kedi videoları patladı.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">TEMMUZ - EYLÜL 2026</div>
+          <div class="tl-card">
+            <h3>🎮 "GTA VI Çıkmadan Önce..."</h3>
+            <p>Dünyadaki her absürt olayın başına "We got X before GTA 6" yazılmaya devam etti.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">EKİM - ARALIK 2026</div>
+          <div class="tl-card">
+            <h3>👑 MIRAC SARICICEK Evreni Kuruldu</h3>
+            <p>2026'nın son gecesinde dünyadaki tüm memeler Mirac Saricicek merkezinde birleşti.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>MIRAC SARICICEK</strong> • 2026 Dünya Meme Evreni • Tüm memeler tek merkezde ✦
+    </p>
+  </footer>
+
+  <!-- Meme Detail Modal -->
+  <div id="meme-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Kapat">✕</button>
+      <div id="modal-visual" class="modal-visual"></div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span id="modal-cat" class="badge"></span>
+          <span id="modal-year" class="year-tag"></span>
+        </div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="modal-lore-box">
+          <strong>2026 Durumu &amp; Hikayesi:</strong>
+          <p id="modal-lore"></p>
+        </div>
+        <div id="modal-tags" class="tags"></div>
+        <div class="modal-actions">
+          <button id="modal-upvote" class="btn btn-aura" type="button">🔥 Aura Ver (+100)</button>
+          <button id="modal-copy" class="btn btn-secondary" type="button">📋 Memeyi Kopyala</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const CATEGORY_LABELS = {
+  '2026': '🚀 2026 Trendi',
+  turk: '🇹🇷 Türk Memesi',
+  classic: '🏛️ Klasik & OG',
+  brainrot: '🧠 Brainrot & Gen-Z',
+  gaming: '🎮 Gaming & AI',
+  animal: '🐱 Hayvanlar',
+  anime: '⚡ Anime & Pop',
+};
+
+const MEMES_DATA = [
+  // === 2026 TRENDLERİ ===
+  {
+    id: 'mirac-core-2026',
+    title: 'Mirac Saricicek Evren Merkezi',
+    category: '2026',
+    year: '2026',
+    emoji: '👑',
+    caption: 'TÜM MEMELERİN MERKEZİ',
+    gradient: 'linear-gradient(135deg, #00f5d4, #8b5cf6)',
+    aura: 9999,
+    desc: '2026 yılının son gecesinde tüm dünya memelerinin etrafında döndüğü ana çekim merkezi.',
+    lore: 'Her türden mizahın, brainrotun, klasiğin ve Türk memelerinin tek çatı altında toplandığı efsanevi merkez.',
+    tags: ['mirac', 'saricicek', '2026', 'merkez', 'aura'],
+  },
+  {
+    id: 'we-got-before-gta6',
+    title: 'We Got X Before GTA VI',
+    category: '2026',
+    year: '2024–2026',
+    emoji: '🌴',
+    caption: 'GTA 6 ÇIKMADAN BUNU DA GÖRDÜK',
+    gradient: 'linear-gradient(135deg, #ff2e93, #ff9f1c)',
+    aura: 4200,
+    desc: 'Dünyada yaşanan her garip, imkansız veya komik olayın altına yazılan evrensel 2026 yorumu.',
+    lore: '2026 boyunca yapay zeka robotlarından uzaylı haberlerine kadar her şey "GTA VI öncesi" listesine eklendi.',
+    tags: ['gta6', '2026', 'oyun', 'bekleyis'],
+  },
+  {
+    id: 'ai-or-real-2026',
+    title: 'Bu Gerçek mi Yoksa AI mı?',
+    category: '2026',
+    year: '2026',
+    emoji: '🤖',
+    caption: 'PARMAKLARI SAYIYORUM...',
+    gradient: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
+    aura: 3100,
+    desc: 'İnternette gördüğün her videoya şüpheyle yaklaşıp detaylarda yapay zeka hatası arama refleksi.',
+    lore: '2026 yılında kedilerin bile pizza pişirdiği videolar yüzünden kimse gözüne inanmaz oldu.',
+    tags: ['ai', 'yapayzeka', '2026', 'deepfake'],
+  },
+  {
+    id: 'aura-economy',
+    title: '+1000 Aura / -10000 Aura',
+    category: '2026',
+    year: '2025–2026',
+    emoji: '✨',
+    caption: 'TOPLUM İÇİNDE DÜŞTÜM: -5000 AURA',
+    gradient: 'linear-gradient(135deg, #a855f7, #ec4899)',
+    aura: 5000,
+    desc: 'Günlük hayattaki havalı veya utanç verici her anı puanlayan görünmez sosyal kredi sistemi.',
+    lore: '2026’da kapıyı itmek yerine çektiysen direkt -1000 aura yazılıyor.',
+    tags: ['aura', 'puan', '2026', 'sosyal'],
+  },
+  {
+    id: 'year-2026-speedrun',
+    title: '2026 Nasıl Bu Kadar Hızlı Geçti?',
+    category: '2026',
+    year: '2026',
+    emoji: '⏳',
+    caption: 'OCAK DÜN GİBİYDİ',
+    gradient: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+    aura: 2800,
+    desc: 'Daha yeni 2026’ya girmişken bir anda 31 Aralık 2026 gecesine ışınlanma şoku.',
+    lore: 'Zamanın x4 hızda aktığı 2026 yılının klasik yılbaşı akşamı sendromu.',
+    tags: ['2026', 'yilbasi', 'zaman', 'speedrun'],
+  },
+  {
+    id: 'prompt-engineer-boss',
+    title: 'Prompt Mühendisi vs Kod Yazan',
+    category: '2026',
+    year: '2026',
+    emoji: '💻',
+    caption: 'LÜTFEN ÇALIŞSIN PLS',
+    gradient: 'linear-gradient(135deg, #10b981, #0f172a)',
+    aura: 2650,
+    desc: '2026 yazılımcılarının yarı şaka yarı ciddi AI’ya "lütfen hatayı çöz" diye yalvarması.',
+    lore: '"Hata verirse kibar ol, belki AI daha iyi yazar" ekolü 2026’da zirve yaptı.',
+    tags: ['kod', 'ai', 'yazilim', '2026'],
+  },
+
+  // === TÜRK MEMELERİ ===
+  {
+    id: 'aynen-kanka',
+    title: 'Aynen Kanka Öyle Olmuş',
+    category: 'turk',
+    year: 'Klasik TR',
+    emoji: '🫡',
+    caption: 'AYNEN KANKA KESİN ÖYLEDİR',
+    gradient: 'linear-gradient(135deg, #e11d48, #4c0519)',
+    aura: 4500,
+    desc: 'Karşındaki kişi inanılmaz bir hikaye anlatırken dinliyormuş gibi yapıp geçiştirmenin milli yolu.',
+    lore: 'Türk internet kültürünün tartışmasız en dayanıklı ve her devirde çalışan tepki memesi.',
+    tags: ['turk', 'aynen', 'kanka', 'tepki'],
+  },
+  {
+    id: 'cay-simit-ekonomi',
+    title: 'Çay & Simit Sabitleme',
+    category: 'turk',
+    year: '2026 TR',
+    emoji: '🫖',
+    caption: 'Bİ ÇAY KOY DA KENDİMİZE GELELİM',
+    gradient: 'linear-gradient(135deg, #b45309, #78350f)',
+    aura: 3900,
+    desc: 'Dünya yansa da, 2026’da uzaylılar gelse de önce bir demlik çay koyma sakinliği.',
+    lore: 'Her kriz anında Türk kullanıcıların ortak buluşma noktası.',
+    tags: ['cay', 'turk', 'mizah', 'keyif'],
+  },
+  {
+    id: 'olay-yeri-kedi',
+    title: 'Sokak Kedisi Denetimi',
+    category: 'turk',
+    year: 'TR Forever',
+    emoji: '🐈',
+    caption: 'KOLTUK ARTIK BENİM',
+    gradient: 'linear-gradient(135deg, #f97316, #7c2d12)',
+    aura: 4800,
+    desc: 'Türkiye’de metro turnikesinden esnaf tezgahına kadar her yeri sahiplenen kediler.',
+    lore: '2026’da turistlerin en çok meme yaptığı konulardan biri hâlâ Türk sokak kedileri.',
+    tags: ['kedi', 'turk', 'istanbul', 'sokak'],
+  },
+  {
+    id: 'nasil-yani-shock',
+    title: 'Nasıl Yani?!',
+    category: 'turk',
+    year: 'TR Klasik',
+    emoji: '🤯',
+    caption: 'Bİ DAKKA NASIL YANİ',
+    gradient: 'linear-gradient(135deg, #6366f1, #312e81)',
+    aura: 3200,
+    desc: 'Beklenmedik bir fatura, sınav sonucu veya grup sohbeti itirafı sonrası verilen ani tepki.',
+    lore: 'WhatsApp çıkartmalarının (sticker) vazgeçilmez baş tacı.',
+    tags: ['turk', 'sticker', 'sok', 'tepki'],
+  },
+  {
+    id: 'dugun-halayi',
+    title: 'Düğün Halayı Boss Fight',
+    category: 'turk',
+    year: 'TR Kültür',
+    emoji: '💃',
+    caption: 'PİSTTEN ÇIKAMIYORUM',
+    gradient: 'linear-gradient(135deg, #ec4899, #831843)',
+    aura: 3600,
+    desc: 'Arkadaşının düğününde "ben oynamam" deyip 15 dakika sonra halay başı olman.',
+    lore: 'Her yaz ve yılbaşı sezonu yeniden viral olan yerli klasik.',
+    tags: ['dugun', 'halay', 'turk', 'dans'],
+  },
+  {
+    id: 'gece-3-dusunce',
+    title: 'Gece 03:00 Aşırı Düşünme',
+    category: 'turk',
+    year: '2026 TR',
+    emoji: '🌙',
+    caption: 'UYUMAM LAZIM AMA...',
+    gradient: 'linear-gradient(135deg, #1e293b, #0f172a)',
+    aura: 3400,
+    desc: 'Yarın erken kalkman gerekirken 2014’te söylediğin utanç verici cümleyi hatırlamak.',
+    lore: '2026’da bile beynin en sevdiği gece aktivitesi.',
+    tags: ['gece', 'uyku', 'turk', 'overthink'],
+  },
+
+  // === KLASİKLER & OG ===
+  {
+    id: 'pepe-frog',
+    title: 'Pepe the Frog (Feels Good / Sad)',
+    category: 'classic',
+    year: '2005–2026',
+    emoji: '🐸',
+    caption: 'FEELS GOOD MAN',
+    gradient: 'linear-gradient(135deg, #22c55e, #14532d)',
+    aura: 6500,
+    desc: 'İnternet tarihinin en çok varyasyona sahip, her duyguya uyan efsanevi kurbağası.',
+    lore: '20 yılı aşkın süredir Twitch’ten X’e kadar her platformda yaşamaya devam ediyor.',
+    tags: ['pepe', 'klasik', 'twitch', 'og'],
+  },
+  {
+    id: 'doge-much-wow',
+    title: 'Doge (Kabosu Forever)',
+    category: 'classic',
+    year: '2013–2026',
+    emoji: '🐕',
+    caption: 'MUCH WOW • VERY 2026',
+    gradient: 'linear-gradient(135deg, #eab308, #854d0e)',
+    aura: 7000,
+    desc: 'Shiba Inu cinsi Kabosu’nun Comic Sans yazılarla süslenen ölümsüz bakışı.',
+    lore: 'Meme tarihinin en büyük ikonlarından biri; 2026’da hâlâ saygıyla anılıyor.',
+    tags: ['doge', 'kopek', 'klasik', 'wow'],
+  },
+  {
+    id: 'rickroll',
+    title: 'Rickroll (Never Gonna Give You Up)',
+    category: 'classic',
+    year: '2007–2026',
+    emoji: '🕺',
+    caption: 'NEVER GONNA GIVE YOU UP',
+    gradient: 'linear-gradient(135deg, #ef4444, #7f1d1d)',
+    aura: 6000,
+    desc: 'Gizli linkle insanları Rick Astley klibine düşürme sanatı.',
+    lore: '2026’da QR kodlarla ve AI linkleriyle bile insanlar hâlâ Rickroll’lanıyor.',
+    tags: ['rickroll', 'troll', 'klasik', 'muzik'],
+  },
+  {
+    id: 'this-is-fine',
+    title: 'This is Fine Dog',
+    category: 'classic',
+    year: '2013–2026',
+    emoji: '🔥',
+    caption: 'HER ŞEY YOLUNDA (YANARDAĞ)',
+    gradient: 'linear-gradient(135deg, #f97316, #991b1b)',
+    aura: 5800,
+    desc: 'Etraf alevler içindeyken kahvesini yudumlayan şapkalı köpek.',
+    lore: 'Finaller, iş teslimleri ve 2026 kaosu için en doğru özet.',
+    tags: ['yangin', 'kahve', 'klasik', 'kaos'],
+  },
+  {
+    id: 'stonks',
+    title: 'Stonks (Meme Man)',
+    category: 'classic',
+    year: '2017–2026',
+    emoji: '📈',
+    caption: 'STONKS ↗',
+    gradient: 'linear-gradient(135deg, #0ea5e9, #1e3a8a)',
+    aura: 5200,
+    desc: 'Çok küçük bir kâr veya saçma bir tasarruf yaptığında hissedilen finansal deha.',
+    lore: '2 TL indirim yakalayınca kendimizi Wall Street kurdu sanma memesi.',
+    tags: ['stonks', 'ekonomi', 'borsa', 'klasik'],
+  },
+  {
+    id: 'distracted-bf',
+    title: 'Distracted Boyfriend',
+    category: 'classic',
+    year: '2017–2026',
+    emoji: '👀',
+    caption: 'YENİ HOBİ vs SORUMLULUKLAR',
+    gradient: 'linear-gradient(135deg, #ec4899, #4f46e5)',
+    aura: 4900,
+    desc: 'Yanından geçen başka bir şeye dönüp bakan adam ve kızgın sevgilisi.',
+    lore: 'Üçlü karşılaştırmalar için icat edilmiş en net şablon.',
+    tags: ['sablon', 'klasik', 'secim'],
+  },
+  {
+    id: 'woman-yelling-cat',
+    title: 'Kadın Bağırıyor & Masadaki Kedi',
+    category: 'classic',
+    year: '2019–2026',
+    emoji: '🥗',
+    caption: 'BEN SADECE SALATA YİYORDUM',
+    gradient: 'linear-gradient(135deg, #f43f5e, #334155)',
+    aura: 5600,
+    desc: 'Bir tarafta öfkeyle bağıran kadın, diğer tarafta şaşkın Smudge kedisi.',
+    lore: 'Yanlış anlaşılan kelimeler ve tartışmalar için vazgeçilmez format.',
+    tags: ['kedi', 'smudge', 'klasik', 'tartisma'],
+  },
+  {
+    id: 'spiderman-pointing',
+    title: 'Spider-Man Pointing',
+    category: 'classic',
+    year: '1967–2026',
+    emoji: '🕷️',
+    caption: 'SEN BENİM KOPYAMSIN!',
+    gradient: 'linear-gradient(135deg, #dc2626, #1d4ed8)',
+    aura: 5100,
+    desc: 'İki veya daha fazla Örümcek Adam’ın birbirini suçlar gibi işaret etmesi.',
+    lore: 'Aynı hatayı yapan iki arkadaşın birbirini suçladığı her an.',
+    tags: ['spiderman', 'klasik', 'marvel'],
+  },
+  {
+    id: 'hide-pain-harold',
+    title: 'Hide the Pain Harold',
+    category: 'classic',
+    year: '2014–2026',
+    emoji: '😬',
+    caption: 'İÇTEN İÇE ACI ÇEKİYORUM',
+    gradient: 'linear-gradient(135deg, #64748b, #334155)',
+    aura: 5300,
+    desc: 'Gülümsemeye çalışırken gözlerinden saf hüzün okunan efsanevi Harold.',
+    lore: 'Pazartesi sabahı toplantılarına katılmanın resmi yüzü.',
+    tags: ['harold', 'gulus', 'klasik'],
+  },
+
+  // === BRAINROT & GEN-Z / ALPHA ===
+  {
+    id: 'chill-guy',
+    title: 'Just a Chill Guy',
+    category: 'brainrot',
+    year: '2024–2026',
+    emoji: '😎',
+    caption: 'BEN SADECE RAHAT BİR ADAMIM',
+    gradient: 'linear-gradient(135deg, #78716c, #292524)',
+    aura: 5400,
+    desc: 'Ellerini cebine sokmuş, hiçbir şeyi dert etmeyen gri kazaklı köpek.',
+    lore: 'Dünya yıkılırken bile "ben sadece chill bir adamım" diyerek stres savuşturma.',
+    tags: ['chillguy', 'rahat', 'brainrot', 'genz'],
+  },
+  {
+    id: 'tralalero-tralala',
+    title: 'Tralalero Tralala (Italian Brainrot)',
+    category: 'brainrot',
+    year: '2025–2026',
+    emoji: '🦈',
+    caption: 'NIKE GİYEN KÖPEKBALIĞI',
+    gradient: 'linear-gradient(135deg, #0284c7, #0f172a)',
+    aura: 4700,
+    desc: 'Spor ayakkabılı köpekbalığı ve İtalyanca absürt AI seslendirmeleriyle doğan akım.',
+    lore: '2025-2026 internetinin en tuhaf ama en akılda kalıcı brainrot evreni.',
+    tags: ['brainrot', 'italian', 'tralalero', '2026'],
+  },
+  {
+    id: 'tung-tung-sahur',
+    title: 'Tung Tung Tung Sahur',
+    category: 'brainrot',
+    year: '2025–2026',
+    emoji: '🪵',
+    caption: 'TUNG TUNG TUNG SAHUR!',
+    gradient: 'linear-gradient(135deg, #d97706, #451a03)',
+    aura: 4600,
+    desc: 'Elinde sopasıyla sahura uyandıran efsanevi ahşap figür.',
+    lore: 'Italian Brainrot evreninin en sevilen boss karakterlerinden biri.',
+    tags: ['tungtung', 'sahur', 'brainrot'],
+  },
+  {
+    id: 'gigachad',
+    title: 'Gigachad',
+    category: 'brainrot',
+    year: '2021–2026',
+    emoji: '🗿',
+    caption: 'EVET, BUNU BEN YAPTIM.',
+    gradient: 'linear-gradient(135deg, #52525b, #09090b)',
+    aura: 6800,
+    desc: 'Siyah beyaz, keskin çeneli ve aşırı özgüvenli efsanevi karakter.',
+    lore: 'Basit ama erdemli bir hareket yaptığında arkada phonk müziğiyle belirir.',
+    tags: ['chad', 'sigma', 'gigachad', 'ozguven'],
+  },
+  {
+    id: 'locked-in-alien',
+    title: 'Locked In Alien',
+    category: 'brainrot',
+    year: '2025–2026',
+    emoji: '👽',
+    caption: 'TAM ODAK MODU AÇILDI',
+    gradient: 'linear-gradient(135deg, #4ade80, #064e3b)',
+    aura: 4300,
+    desc: 'Sınavdan veya oyundan önce tüm dikkati toplayıp "locked in" olma hali.',
+    lore: 'Son gece 400 sayfa slayt bitirmeye çalışan öğrencilerin ruh hali.',
+    tags: ['alien', 'lockedin', 'odak', 'brainrot'],
+  },
+  {
+    id: 'npc-energy',
+    title: 'NPC Enerjisi',
+    category: 'brainrot',
+    year: '2023–2026',
+    emoji: '🧍',
+    caption: 'MMM ICE CREAM SO GOOD',
+    gradient: 'linear-gradient(135deg, #f472b6, #701a75)',
+    aura: 3000,
+    desc: 'Oyunlardaki yan karakterler gibi aynı cümleleri ve hareketleri tekrar etmek.',
+    lore: 'Otomatik pilotta yaşarken hepimizin içindeki NPC ortaya çıkar.',
+    tags: ['npc', 'tiktok', 'brainrot'],
+  },
+
+  // === GAMING & AI / TECH ===
+  {
+    id: 'halflife3-copium',
+    title: 'Half-Life 3 Copium',
+    category: 'gaming',
+    year: '2007–2026',
+    emoji: '🟠',
+    caption: 'BU SENE KESİN DUYURULACAK',
+    gradient: 'linear-gradient(135deg, #ea580c, #1c1917)',
+    aura: 4100,
+    desc: 'Her oyun fuarı öncesi Valve’dan Half-Life 3 bekleyenlerin tükenmeyen umudu.',
+    lore: '2026 biterken bile "belki yarın duyurulur" inancı sürüyor.',
+    tags: ['halflife', 'valve', 'gaming', 'copium'],
+  },
+  {
+    id: '999-ping',
+    title: '999ms Ping & Lag',
+    category: 'gaming',
+    year: 'Her Zaman',
+    emoji: '📶',
+    caption: 'TAM VURUYORDUM İNTERNET GİTTİ',
+    gradient: 'linear-gradient(135deg, #ef4444, #1e1b4b)',
+    aura: 3500,
+    desc: 'Tam maçı kazanacakken karakterin duvara ışınlanması.',
+    lore: 'Oyuncuların en büyük bahanesi ve en acı gerçeği.',
+    tags: ['ping', 'lag', 'gaming', 'internet'],
+  },
+  {
+    id: 'one-more-game',
+    title: 'Son Bir El Atıp Yatıyorum',
+    category: 'gaming',
+    year: 'Her Zaman',
+    emoji: '🎮',
+    caption: 'SAAT 05:30 • SON EL',
+    gradient: 'linear-gradient(135deg, #6366f1, #0f172a)',
+    aura: 4400,
+    desc: 'Kazanana kadar çıkamamak, kazanınca da "seri bozulmasın" diye devam etmek.',
+    lore: 'Tarihin en büyük yalanları listesinde ilk 3’te.',
+    tags: ['gaming', 'uyku', 'sonel'],
+  },
+  {
+    id: 'gpu-price-2026',
+    title: 'Ekran Kartı vs Böbrek',
+    category: 'gaming',
+    year: '2026',
+    emoji: '🖥️',
+    caption: 'RTX FİYATINA BAKINCA BEN',
+    gradient: 'linear-gradient(135deg, #84cc16, #14532d)',
+    aura: 3800,
+    desc: 'Yeni nesil GPU fiyatlarını görünce eski bilgisayara "sen hala çok iyisin" demek.',
+    lore: '2026’da bile PC toplamak bir macera filmi.',
+    tags: ['pc', 'gpu', 'nvidia', '2026'],
+  },
+  {
+    id: 'creeper-aw-man',
+    title: 'Creeper? Aww Man!',
+    category: 'gaming',
+    year: '2019–2026',
+    emoji: '🟩',
+    caption: 'TSSSSSS... 💥',
+    gradient: 'linear-gradient(135deg, #16a34a, #052e16)',
+    aura: 4900,
+    desc: 'Minecraft’ta tam evini bitirmişken arkandan gelen o korkutucu tıslama sesi.',
+    lore: 'Oyun dünyasının en travmatik ama en sevilen sesi.',
+    tags: ['minecraft', 'creeper', 'gaming'],
+  },
+
+  // === HAYVANLAR ===
+  {
+    id: 'oiia-cat',
+    title: 'OIIA OIIA Spinning Cat',
+    category: 'animal',
+    year: '2024–2026',
+    emoji: '🌀',
+    caption: 'O-I-I-A-I O-I-I-I-A-I',
+    gradient: 'linear-gradient(135deg, #06b6d4, #6366f1)',
+    aura: 6400,
+    desc: 'Yeşil ekran önünde ışık hızında dönüp "OIIA OIIA" diyen kedi.',
+    lore: '2025 ve 2026’nın en hipnotize edici kedi memesi.',
+    tags: ['oiia', 'kedi', 'spin', 'hayvan'],
+  },
+  {
+    id: 'maxwell-cat',
+    title: 'Maxwell the Cat',
+    category: 'animal',
+    year: '2022–2026',
+    emoji: '🐈‍⬛',
+    caption: 'DÖNEN SİYAH BEYAZ KEDİ',
+    gradient: 'linear-gradient(135deg, #334155, #020617)',
+    aura: 5500,
+    desc: 'Sakin bir müzik eşliğinde kendi ekseninde dönen düşük poligonlu kedi.',
+    lore: 'Kötü geçen bir günü tek başına iyileştirme gücüne sahip.',
+    tags: ['maxwell', 'kedi', '3d'],
+  },
+  {
+    id: 'huh-cat',
+    title: 'Huh? Cat',
+    category: 'animal',
+    year: '2023–2026',
+    emoji: '😿',
+    caption: 'HUUUH?!',
+    gradient: 'linear-gradient(135deg, #fbbf24, #78350f)',
+    aura: 5000,
+    desc: 'Kafasını yana eğip "Huh?" diyen şaşkın kedi.',
+    lore: 'Anlamsız bir ders veya iş konuşması dinlerken tam olarak bu yüz.',
+    tags: ['huh', 'kedi', 'saskin'],
+  },
+  {
+    id: 'capybara',
+    title: 'Capybara (OK I Pull Up)',
+    category: 'animal',
+    year: '2021–2026',
+    emoji: '🍊',
+    caption: 'OK I PULL UP',
+    gradient: 'linear-gradient(135deg, #fb923c, #7c2d12)',
+    aura: 5900,
+    desc: 'Kafasında mandalinayla kaplıcada keyif yapan dünyanın en sakin hayvanı.',
+    lore: 'Stres seviyesi sıfır olan tek canlı.',
+    tags: ['capybara', 'mandalina', 'chill'],
+  },
+  {
+    id: 'sad-hamster',
+    title: 'Sad Hamster (Kemanlı)',
+    category: 'animal',
+    year: '2024–2026',
+    emoji: '🐹',
+    caption: '🥺🎻',
+    gradient: 'linear-gradient(135deg, #f472b6, #831843)',
+    aura: 4800,
+    desc: 'Kocaman yaşlı gözlerle bakan ve arkada hüzünlü keman çalan hamster.',
+    lore: '"Bir şey isteyeceğim ama..." bakışı.',
+    tags: ['hamster', 'keman', 'uzgun'],
+  },
+  {
+    id: 'cheems-bonk',
+    title: 'Cheems (Bonk!)',
+    category: 'animal',
+    year: '2019–2026',
+    emoji: '🔨',
+    caption: 'BONK! SAKİN OL',
+    gradient: 'linear-gradient(135deg, #facc15, #713f12)',
+    aura: 5700,
+    desc: 'Elindeki beyzbol sopasıyla taşkınlık yapanları hizaya getiren Cheems.',
+    lore: 'Balltze (Cheems) internet tarihinin kalbinde yaşamaya devam ediyor.',
+    tags: ['cheems', 'bonk', 'kopek'],
+  },
+
+  // === ANİME & POP KÜLTÜR ===
+  {
+    id: 'nah-id-win',
+    title: 'Gojo — "Nah, I\'d Win"',
+    category: 'anime',
+    year: '2023–2026',
+    emoji: '🤞',
+    caption: 'NAH, I\'D WIN.',
+    gradient: 'linear-gradient(135deg, #38bdf8, #1e1b4b)',
+    aura: 6200,
+    desc: 'İmkansız bir göreve karşı aşırı özgüvenle "Ben kazanırım" demek.',
+    lore: 'Sonucunun ne olacağını bilsek de özgüven seviyesi 10/10.',
+    tags: ['gojo', 'jjk', 'anime', 'nahidwin'],
+  },
+  {
+    id: 'jojo-tbc',
+    title: 'JoJo — To Be Continued',
+    category: 'anime',
+    year: '2016–2026',
+    emoji: '➡️',
+    caption: '◀ TO BE CONTINUED',
+    gradient: 'linear-gradient(135deg, #a16207, #422006)',
+    aura: 5400,
+    desc: 'Tam felaket gerçekleşmeden 1 milisaniye önce görüntünün donup gitar çalması.',
+    lore: 'Roundabout şarkısını duyar duymaz görüntüyü zihninde dondurursun.',
+    tags: ['jojo', 'anime', 'tobecontinued'],
+  },
+  {
+    id: 'anya-smug',
+    title: 'Anya Forger — Heh.',
+    category: 'anime',
+    year: '2022–2026',
+    emoji: '🥜',
+    caption: 'HEH. 😏',
+    gradient: 'linear-gradient(135deg, #f9a8d4, #831843)',
+    aura: 5100,
+    desc: 'Sinsi ama bir o kadar da tatlı "ben biliyordum" gülüşü.',
+    lore: 'Fıstık seven herkesin favori tepki yüzü.',
+    tags: ['anya', 'spyxfamily', 'anime', 'heh'],
+  },
+  {
+    id: 'is-this-a-pigeon',
+    title: 'Is This a Pigeon?',
+    category: 'anime',
+    year: '2018–2026',
+    emoji: '🦋',
+    caption: 'BU BİR GÜVERCİN Mİ?',
+    gradient: 'linear-gradient(135deg, #2dd4bf, #115e59)',
+    aura: 4500,
+    desc: 'Kelebeği gösterip güvercin sanan anime karakteri.',
+    lore: 'Bir şeyi tamamen yanlış anlayanlar için zamansız klasik.',
+    tags: ['anime', 'kelebek', 'klasik'],
+  },
+];
+
+
+(() => {
+  // ===== STATE =====
+  let activeCategory = 'all';
+  let searchQuery = '';
+  let totalAura = 2026;
+  let chaosInterval = null;
+  let currentModalMeme = null;
+
+  // ===== DOM ELEMENTS =====
+  const memeGrid = document.getElementById('meme-grid');
+  const emptyState = document.getElementById('empty-state');
+  const searchInput = document.getElementById('search-input');
+  const categoryTabs = document.getElementById('category-tabs');
+  const totalCountEl = document.getElementById('total-count');
+  const auraScoreEl = document.getElementById('aura-score');
+  const auraBoostBtn = document.getElementById('aura-boost-btn');
+  const randomMemeBtn = document.getElementById('random-meme-btn');
+  const resetFilterBtn = document.getElementById('reset-filter-btn');
+  const chaosBtn = document.getElementById('chaos-btn');
+  const chaosStateEl = document.getElementById('chaos-state');
+  const chaosLayer = document.getElementById('chaos-layer');
+  const countdownEl = document.getElementById('countdown-timer');
+
+  // Live API elements
+  const fetchLiveBtn = document.getElementById('fetch-live-btn');
+  const livePanel = document.getElementById('live-memes-panel');
+  const liveGrid = document.getElementById('live-memes-grid');
+  const closeLiveBtn = document.getElementById('close-live-btn');
+
+  // Modal elements
+  const modal = document.getElementById('meme-modal');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modalClose = document.getElementById('modal-close');
+  const modalVisual = document.getElementById('modal-visual');
+  const modalCat = document.getElementById('modal-cat');
+  const modalYear = document.getElementById('modal-year');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const modalLore = document.getElementById('modal-lore');
+  const modalTags = document.getElementById('modal-tags');
+  const modalUpvote = document.getElementById('modal-upvote');
+  const modalCopy = document.getElementById('modal-copy');
+
+  // Studio elements
+  const memeCanvas = document.getElementById('meme-canvas');
+  const ctx = memeCanvas.getContext('2d');
+  const templateSelect = document.getElementById('template-select');
+  const topTextInput = document.getElementById('top-text-input');
+  const bottomTextInput = document.getElementById('bottom-text-input');
+  const downloadMemeBtn = document.getElementById('download-meme-btn');
+  const randomizeCaptionBtn = document.getElementById('randomize-caption-btn');
+
+  totalCountEl.textContent = MEMES_DATA.length;
+
+  // ===== 1. BACKGROUND STARFIELD CANVAS =====
+  const bgCanvas = document.getElementById('bg-canvas');
+  const bgCtx = bgCanvas.getContext('2d');
+  let stars = [];
+
+  function resizeBg() {
+    bgCanvas.width = window.innerWidth;
+    bgCanvas.height = window.innerHeight;
+    stars = Array.from({ length: 95 }, () => ({
+      x: Math.random() * bgCanvas.width,
+      y: Math.random() * bgCanvas.height,
+      r: Math.random() * 1.8 + 0.4,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      color: ['#00f5d4', '#ff2e93', '#8b5cf6', '#ffffff'][Math.floor(Math.random() * 4)],
+    }));
+  }
+
+  function animateBg() {
+    bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+    for (const s of stars) {
+      s.x += s.vx;
+      s.y += s.vy;
+      if (s.x < 0) s.x = bgCanvas.width;
+      if (s.x > bgCanvas.width) s.x = 0;
+      if (s.y < 0) s.y = bgCanvas.height;
+      if (s.y > bgCanvas.height) s.y = 0;
+      bgCtx.beginPath();
+      bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      bgCtx.fillStyle = s.color;
+      bgCtx.fill();
+    }
+    requestAnimationFrame(animateBg);
+  }
+
+  window.addEventListener('resize', resizeBg);
+  resizeBg();
+  animateBg();
+
+  // ===== 2. 2026 -> 2027 COUNTDOWN =====
+  function updateCountdown() {
+    const now = new Date();
+    const target = new Date('2027-01-01T00:00:00');
+    const diff = target - now;
+
+    if (diff <= 0) {
+      countdownEl.textContent = '🎉 HOŞ GELDİN 2027!';
+      return;
+    }
+    const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
+    const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    countdownEl.textContent = `${hrs}:${mins}:${secs}`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ===== 3. WEB AUDIO API SOUNDBOARD =====
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  function playMemeSound(type) {
+    try {
+      const ac = getAudioCtx();
+      const now = ac.currentTime;
+
+      if (type === 'boom') {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+        gain.gain.setValueAtTime(0.9, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+        osc.connect(gain).connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      } else if (type === 'aura') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.22, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.45);
+          osc.connect(gain).connect(ac.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.46);
+        });
+      } else if (type === 'bruh') {
+        [293.66, 277.18, 261.63, 246.94].forEach((freq, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+          gain.gain.setValueAtTime(0.18, now + idx * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.22 + 0.25);
+          osc.connect(gain).connect(ac.destination);
+          osc.start(now + idx * 0.22);
+          osc.stop(now + idx * 0.22 + 0.26);
+        });
+      } else if (type === 'airhorn') {
+        [440, 446, 554].forEach((freq) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+          osc.connect(gain).connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.52);
+        });
+      } else if (type === 'oiia') {
+        const notes = [330, 440, 440, 392, 440, 523, 440];
+        notes.forEach((f, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.12, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + idx * 0.08 + 0.075);
+          osc.connect(gain).connect(ac.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.08);
+        });
+      } else if (type === 'levelup') {
+        [400, 500, 600, 800, 1000].forEach((f, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.055);
+          gain.gain.setValueAtTime(0.2, now + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + idx * 0.055 + 0.2);
+          osc.connect(gain).connect(ac.destination);
+          osc.start(now + idx * 0.055);
+          osc.stop(now + idx * 0.055 + 0.22);
+        });
+      }
+    } catch (_) {
+      // Ignore audio errors if blocked
+    }
+  }
+
+  document.querySelectorAll('.sound-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playMemeSound(btn.dataset.sound);
+    });
+  });
+
+  // ===== 4. RENDER MEMES =====
+  function getFilteredMemes() {
+    const q = searchQuery.trim().toLowerCase();
+    return MEMES_DATA.filter((m) => {
+      const catMatch = activeCategory === 'all' || m.category === activeCategory;
+      if (!catMatch) return false;
+      if (!q) return true;
+      const haystack = `${m.title} ${m.desc} ${m.caption} ${m.lore} ${m.tags.join(' ')}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }
+
+  function renderMemes() {
+    const list = getFilteredMemes();
+    memeGrid.innerHTML = '';
+
+    if (list.length === 0) {
+      emptyState.classList.remove('hidden');
+      return;
+    }
+    emptyState.classList.add('hidden');
+
+    const frag = document.createDocumentFragment();
+    list.forEach((meme) => {
+      const card = document.createElement('article');
+      card.className = 'meme-card';
+      card.tabIndex = 0;
+      card.innerHTML = `
+        <div class="meme-art" style="background: ${meme.gradient};">
+          <div class="meme-art-emoji">${meme.emoji}</div>
+          <div class="meme-art-caption">${meme.caption}</div>
+        </div>
+        <div class="meme-content">
+          <div class="meme-top-row">
+            <span class="badge">${CATEGORY_LABELS[meme.category] || meme.category}</span>
+            <span class="year-tag">${meme.year}</span>
+          </div>
+          <h3>${meme.title}</h3>
+          <p>${meme.desc}</p>
+          <div class="meme-footer">
+            <span>✨ ${meme.aura.toLocaleString('tr-TR')} Aura</span>
+            <span>Detay →</span>
+          </div>
+        </div>
+      `;
+      card.addEventListener('click', () => openModal(meme));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(meme);
+        }
+      });
+      frag.appendChild(card);
+    });
+    memeGrid.appendChild(frag);
+  }
+
+  categoryTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    categoryTabs.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    renderMemes();
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderMemes();
+  });
+
+  resetFilterBtn.addEventListener('click', () => {
+    activeCategory = 'all';
+    searchQuery = '';
+    searchInput.value = '';
+    categoryTabs.querySelectorAll('.tab').forEach((t) => {
+      t.classList.toggle('active', t.dataset.cat === 'all');
+    });
+    renderMemes();
+  });
+
+  // ===== 5. MODAL =====
+  function openModal(meme) {
+    currentModalMeme = meme;
+    modalVisual.style.background = meme.gradient;
+    modalVisual.innerHTML = `<span style="font-size:4.6rem">${meme.emoji}</span>`;
+    modalCat.textContent = CATEGORY_LABELS[meme.category] || meme.category;
+    modalYear.textContent = meme.year;
+    modalTitle.textContent = meme.title;
+    modalDesc.textContent = meme.desc;
+    modalLore.textContent = meme.lore;
+    modalTags.innerHTML = meme.tags.map((t) => `<span class="tag">#${t}</span>`).join('');
+    modal.classList.remove('hidden');
+  }
+
+  function closeModal() {
+    modal.classList.add('hidden');
+    currentModalMeme = null;
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+  });
+
+  modalUpvote.addEventListener('click', () => {
+    if (!currentModalMeme) return;
+    currentModalMeme.aura += 100;
+    totalAura += 100;
+    auraScoreEl.textContent = totalAura;
+    playMemeSound('aura');
+    renderMemes();
+    modalUpvote.textContent = `🔥 Verildi! (${currentModalMeme.aura})`;
+    setTimeout(() => {
+      modalUpvote.textContent = '🔥 Aura Ver (+100)';
+    }, 900);
+  });
+
+  modalCopy.addEventListener('click', async () => {
+    if (!currentModalMeme) return;
+    const text = `${currentModalMeme.emoji} ${currentModalMeme.title} — "${currentModalMeme.caption}" (Mirac Saricicek 2026 Meme Evreni)`;
+    try {
+      await navigator.clipboard.writeText(text);
+      modalCopy.textContent = '✅ Kopyalandı!';
+      setTimeout(() => {
+        modalCopy.textContent = '📋 Memeyi Kopyala';
+      }, 1200);
+    } catch (_) {
+      modalCopy.textContent = '📋 Kopyalanamadı';
+    }
+  });
+
+  // ===== 6. HERO INTERACTIONS (AURA, RANDOM, CHAOS) =====
+  auraBoostBtn.addEventListener('click', () => {
+    totalAura += 100;
+    auraScoreEl.textContent = totalAura;
+    playMemeSound('aura');
+    spawnChaosSticker('✨ +100 AURA (MIRAC SARICICEK)');
+  });
+
+  randomMemeBtn.addEventListener('click', () => {
+    const pick = MEMES_DATA[Math.floor(Math.random() * MEMES_DATA.length)];
+    playMemeSound('levelup');
+    openModal(pick);
+  });
+
+  function spawnChaosSticker(customText) {
+    const pick = MEMES_DATA[Math.floor(Math.random() * MEMES_DATA.length)];
+    const el = document.createElement('div');
+    el.className = 'chaos-sticker';
+    el.textContent = customText || `${pick.emoji} ${pick.title}`;
+    el.style.left = `${Math.random() * 78 + 5}vw`;
+    el.style.animationDuration = `${Math.random() * 2.5 + 3.2}s`;
+    chaosLayer.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }
+
+  chaosBtn.addEventListener('click', () => {
+    if (chaosInterval) {
+      clearInterval(chaosInterval);
+      chaosInterval = null;
+      chaosBtn.classList.remove('active');
+      chaosStateEl.textContent = 'KAPALI';
+    } else {
+      playMemeSound('airhorn');
+      spawnChaosSticker('👑 MIRAC SARICICEK KAOSU BAŞLADI!');
+      chaosInterval = setInterval(() => spawnChaosSticker(), 550);
+      chaosBtn.classList.add('active');
+      chaosStateEl.textContent = 'AÇIK';
+    }
+  });
+
+  // ===== 7. LIVE INTERNET MEME FETCHER =====
+  fetchLiveBtn.addEventListener('click', async () => {
+    fetchLiveBtn.disabled = true;
+    fetchLiveBtn.textContent = '⏳ Çekiliyor...';
+    livePanel.classList.remove('hidden');
+    liveGrid.innerHTML = '<p style="color:var(--muted)">İnternetten taze memeler getiriliyor...</p>';
+
+    try {
+      const res = await fetch('https://meme-api.com/gimme/6');
+      if (!res.ok) throw new Error('API hatası');
+      const data = await res.json();
+      const memes = data.memes || [];
+      if (!memes.length) throw new Error('Boş liste');
+
+      liveGrid.innerHTML = '';
+      memes.forEach((m) => {
+        const card = document.createElement('article');
+        card.className = 'meme-card';
+        card.innerHTML = `
+          <img class="meme-live-img" src="${m.url}" alt="${m.title}" loading="lazy" />
+          <div class="meme-content">
+            <div class="meme-top-row">
+              <span class="badge">r/${m.subreddit}</span>
+              <span class="year-tag">⬆️ ${m.ups}</span>
+            </div>
+            <h3>${m.title}</h3>
+          </div>
+        `;
+        card.addEventListener('click', () => window.open(m.postLink, '_blank', 'noopener'));
+        liveGrid.appendChild(card);
+      });
+    } catch (_) {
+      liveGrid.innerHTML =
+        '<p style="color:var(--gold)">⚠️ Canlı API şu an ulaşılamıyor (internet/CORS engeli olabilir). Ama aşağıdaki 40+ yerli & yabancı meme arşivi %100 çalışıyor!</p>';
+    } finally {
+      fetchLiveBtn.disabled = false;
+      fetchLiveBtn.textContent = '🌐 Canlı İnternet Memesi Çek';
+    }
+  });
+
+  closeLiveBtn.addEventListener('click', () => {
+    livePanel.classList.add('hidden');
+  });
+
+  // ===== 8. INTERACTIVE 2026 MEME STUDIO =====
+  const STUDIO_TEMPLATES = {
+    mirac: { bg1: '#00f5d4', bg2: '#8b5cf6', emoji: '👑', label: 'MIRAC SARICICEK' },
+    stonks: { bg1: '#0ea5e9', bg2: '#1e3a8a', emoji: '📈', label: 'STONKS 2026' },
+    fine: { bg1: '#f97316', bg2: '#7f1d1d', emoji: '🔥🐶☕', label: 'THIS IS FINE' },
+    chad: { bg1: '#52525b', bg2: '#09090b', emoji: '🗿', label: 'GIGACHAD' },
+    cat: { bg1: '#06b6d4', bg2: '#4f46e5', emoji: '🐱🌀', label: 'OIIA OIIA' },
+    brainrot: { bg1: '#ec4899', bg2: '#4c1d95', emoji: '🧠✨', label: '+10000 AURA' },
+  };
+
+  const RANDOM_CAPTIONS = [
+    ['2026 BİTERKEN BEN:', 'MIRAC SARICICEK +9999 AURA'],
+    ['GTA 6 ÇIKMADAN ÖNCE:', 'TÜM MEMELER BURADA TOPLANDI'],
+    ['SAAT 03:00 BEYNİM:', 'OIIA OIIA OIIA OIIA'],
+    ['AI HER ŞEYİ YAPINCA:', 'BEN SADECE CHILL BİR ADAMIM'],
+    ['ARKADAŞ GRUBUNA ATILAN:', 'AYNEN KANKA ÖYLE OLMUŞ'],
+  ];
+
+  function drawWrappedText(text, x, y, maxWidth) {
+    ctx.font = '900 30px Syne, Impact, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#000000';
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeText(text.toUpperCase(), x, y, maxWidth);
+    ctx.fillText(text.toUpperCase(), x, y, maxWidth);
+  }
+
+  function renderStudioCanvas() {
+    const tpl = STUDIO_TEMPLATES[templateSelect.value] || STUDIO_TEMPLATES.mirac;
+    const w = memeCanvas.width;
+    const h = memeCanvas.height;
+
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, tpl.bg1);
+    grad.addColorStop(1, tpl.bg2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle grid
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 32) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 0; y < h; y += 32) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    // Center emoji & watermark
+    ctx.font = '104px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(tpl.emoji, w / 2, h / 2 - 8);
+
+    ctx.font = '700 15px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.fillText(`★ ${tpl.label} • 2026 ★`, w / 2, h / 2 + 76);
+
+    ctx.textBaseline = 'alphabetic';
+    drawWrappedText(topTextInput.value || '', w / 2, 52, w - 40);
+    drawWrappedText(bottomTextInput.value || '', w / 2, h - 28, w - 40);
+  }
+
+  [templateSelect, topTextInput, bottomTextInput].forEach((el) => {
+    el.addEventListener('input', renderStudioCanvas);
+  });
+
+  randomizeCaptionBtn.addEventListener('click', () => {
+    const pair = RANDOM_CAPTIONS[Math.floor(Math.random() * RANDOM_CAPTIONS.length)];
+    topTextInput.value = pair[0];
+    bottomTextInput.value = pair[1];
+    playMemeSound('boom');
+    renderStudioCanvas();
+  });
+
+  downloadMemeBtn.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = 'mirac-saricicek-2026-meme.png';
+    link.href = memeCanvas.toDataURL('image/png');
+    link.click();
+  });
+
+  // Initial renders
+  renderMemes();
+  renderStudioCanvas();
+})();
+
+</script>
+</body>
+</html>
