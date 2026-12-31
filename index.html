@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIRAC SARICICEK — 2026 Dünya Meme Evreni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated cosmic / cyber-2026 canvas background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating chaotic meme stickers layer -->
+  <div id="chaos-layer" aria-hidden="true"></div>
+
+  <!-- Top Ticker: 2026 Breaking Meme News -->
+  <div class="ticker-wrap" role="marquee" aria-label="2026 Meme Haber Bandı">
+    <div class="ticker">
+      <span>🔥 2026 SON DAKİKA: MIRAC SARICICEK EVRENİN MERKEZİNE YERLEŞTİRİLDİ</span>
+      <span>⚡ GTA VI BEKLEYİŞİ &amp; 2026 OYUN MEMELERİ ARŞİVLENDİ</span>
+      <span>🧠 BRAINROT + KLASİKLER + TÜRK MEMELERİ TEK ÇATI ALTINDA</span>
+      <span>🚀 2026 → 2027 YILBAŞI ÖZEL: +9999 AURA YÜKLENDİ</span>
+      <span>🐱 OIIA OIIA KEDİ HALA DÖNÜYOR</span>
+      <span>🤖 YAPAY ZEKA MEMELERİ KONTROLDEN ÇIKTI</span>
+      <span>🔥 2026 SON DAKİKA: MIRAC SARICICEK EVRENİN MERKEZİNE YERLEŞTİRİLDİ</span>
+      <span>⚡ GTA VI BEKLEYİŞİ &amp; 2026 OYUN MEMELERİ ARŞİVLENDİ</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="brand-badge">2026</span>
+      <span class="brand-name">MEME EVRENİ</span>
+    </div>
+    <nav class="nav-links" aria-label="Ana Menü">
+      <a href="#hero">Merkez</a>
+      <a href="#archive">Tüm Memeler</a>
+      <a href="#studio">Meme Yap</a>
+      <a href="#soundboard">Ses Paneli</a>
+      <a href="#timeline">2026 Zaman Tüneli</a>
+    </nav>
+    <div class="nav-actions">
+      <a
+        href="https://github.com/zipzoppi/mirac-2026-meme-universe/archive/refs/heads/main.zip"
+        class="btn btn-outline btn-small"
+        title="Sitenin tüm dosyalarını ZIP olarak indir"
+      >
+        📦 Siteyi İndir
+      </a>
+      <button id="chaos-btn" class="btn btn-chaos" type="button" title="Ekrana rastgele memeler fırlat">
+        🌪️ Kaos Modu: <span id="chaos-state">KAPALI</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO: MIRAC SARICICEK IN THE EXACT CENTER -->
+  <main>
+    <section id="hero" class="hero-section">
+      <!-- Orbiting meme badges around Mirac Saricicek -->
+      <div class="orbit-ring orbit-outer" aria-hidden="true">
+        <span class="orbit-item" style="--i:0">🐸 Pepe</span>
+        <span class="orbit-item" style="--i:1">🐕 Doge</span>
+        <span class="orbit-item" style="--i:2">🗿 Chad</span>
+        <span class="orbit-item" style="--i:3">🐱 OIIA</span>
+        <span class="orbit-item" style="--i:4">😎 Chill Guy</span>
+        <span class="orbit-item" style="--i:5">🔥 This is Fine</span>
+        <span class="orbit-item" style="--i:6">📈 Stonks</span>
+        <span class="orbit-item" style="--i:7">🤖 AI 2026</span>
+      </div>
+
+      <div class="orbit-ring orbit-inner" aria-hidden="true">
+        <span class="orbit-item" style="--i:0">🇹🇷 Aynen Kanka</span>
+        <span class="orbit-item" style="--i:1">🎮 GTA VI</span>
+        <span class="orbit-item" style="--i:2">✨ +1000 Aura</span>
+        <span class="orbit-item" style="--i:3">🦈 Tralalero</span>
+      </div>
+
+      <!-- Centerpiece Card -->
+      <div class="center-core">
+        <div class="year-pill">✦ 2026 DÜNYA MEME ANSİKLOPEDİSİ ✦</div>
+        <h1 class="mirac-title" data-text="MIRAC SARICICEK">
+          MIRAC SARICICEK
+        </h1>
+        <p class="hero-sub">
+          Dünyadaki tüm memeler, her türden efsane, 2026 trendleri, Türk mizahı,
+          klasikler ve internet kültürü tek bir merkezde dönüyor.
+        </p>
+
+        <!-- Live 2026 -> 2027 Countdown -->
+        <div class="countdown-box" aria-label="2027 Yılbaşı Sayacı">
+          <div class="countdown-label">2026 → 2027 GERİ SAYIM</div>
+          <div id="countdown-timer" class="countdown-digits">--:--:--</div>
+        </div>
+
+        <div class="hero-cta">
+          <button id="random-meme-btn" class="btn btn-primary" type="button">
+            🎲 Bana Rastgele Meme At
+          </button>
+          <a href="#archive" class="btn btn-secondary">
+            🌍 Tüm Memeleri Keşfet (<span id="total-count">0</span>+)
+          </a>
+          <button id="aura-boost-btn" class="btn btn-aura" type="button">
+            ✨ Aura Bas (<span id="aura-score">2026</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE / ALL MEMES -->
+    <section id="archive" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">HER TÜRDEN NE VARSA</span>
+          <h2>Dünya Meme Arşivi</h2>
+        </div>
+        <div class="archive-controls">
+          <div class="search-wrap">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Meme ara... (örn: kedi, aura, gta, türk, pepe, 2026)"
+              aria-label="Meme ara"
+            />
+          </div>
+          <button id="fetch-live-btn" class="btn btn-outline" type="button">
+            🌐 Canlı İnternet Memesi Çek
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Meme Kategorileri">
+        <button class="tab active" data-cat="all" type="button">🌍 Tümü</button>
+        <button class="tab" data-cat="2026" type="button">🚀 2026 Trendleri</button>
+        <button class="tab" data-cat="turk" type="button">🇹🇷 Türk Memeleri</button>
+        <button class="tab" data-cat="classic" type="button">🏛️ Klasikler &amp; OG</button>
+        <button class="tab" data-cat="brainrot" type="button">🧠 Brainrot &amp; Gen-Z</button>
+        <button class="tab" data-cat="gaming" type="button">🎮 Gaming &amp; AI/Tech</button>
+        <button class="tab" data-cat="animal" type="button">🐱 Hayvanlar</button>
+        <button class="tab" data-cat="anime" type="button">⚡ Anime &amp; Pop Kültür</button>
+      </div>
+
+      <!-- Live API Memes Container (hidden until fetched) -->
+      <div id="live-memes-panel" class="live-panel hidden">
+        <div class="live-panel-head">
+          <h3>🌐 Canlı Reddit / İnternet Memeleri</h3>
+          <button id="close-live-btn" class="btn btn-small" type="button">Kapat</button>
+        </div>
+        <div id="live-memes-grid" class="meme-grid"></div>
+      </div>
+
+      <!-- Main Curated Meme Grid -->
+      <div id="meme-grid" class="meme-grid" aria-live="polite"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p>😵 Bu aramaya uygun meme bulunamadı kanka. Aramayı temizleyip tekrar dene!</p>
+        <button id="reset-filter-btn" class="btn btn-secondary" type="button">Filtreyi Sıfırla</button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MEME STUDIO -->
+    <section id="studio" class="section studio-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">KENDİ MEMENİ ÜRET</span>
+          <h2>2026 Meme Stüdyosu</h2>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <div class="studio-controls">
+          <label class="field">
+            <span>Şablon Seç</span>
+            <select id="template-select">
+              <option value="mirac">👑 Mirac Saricicek Merkez</option>
+              <option value="stonks">📈 Stonks 2026</option>
+              <option value="fine">🔥 This is Fine (2026 Edition)</option>
+              <option value="chad">🗿 Gigachad Onayı</option>
+              <option value="cat">🐱 OIIA Dönen Kedi</option>
+              <option value="brainrot">🧠 +10000 Aura</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Üst Yazı</span>
+            <input id="top-text-input" type="text" value="2026 BİTERKEN BEN:" maxlength="60" />
+          </label>
+
+          <label class="field">
+            <span>Alt Yazı</span>
+            <input id="bottom-text-input" type="text" value="MIRAC SARICICEK +9999 AURA" maxlength="60" />
+          </label>
+
+          <div class="studio-btns">
+            <button id="download-meme-btn" class="btn btn-primary" type="button">
+              💾 PNG İndir
+            </button>
+            <button id="randomize-caption-btn" class="btn btn-secondary" type="button">
+              🎲 Rastgele Yazı
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-preview">
+          <canvas id="meme-canvas" width="560" height="420"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUNDBOARD -->
+    <section id="soundboard" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">WEB AUDIO EFEKT PANELİ</span>
+          <h2>2026 Meme Ses Paneli</h2>
+        </div>
+      </div>
+
+      <div class="sound-grid">
+        <button class="sound-btn" data-sound="boom" type="button">💥 Vine Boom</button>
+        <button class="sound-btn" data-sound="aura" type="button">✨ +1000 Aura</button>
+        <button class="sound-btn" data-sound="bruh" type="button">🗿 Bruh / Sad Trombone</button>
+        <button class="sound-btn" data-sound="airhorn" type="button">📢 MLG Airhorn</button>
+        <button class="sound-btn" data-sound="oiia" type="button">🐱 OIIA Spin</button>
+        <button class="sound-btn" data-sound="levelup" type="button">🚀 2026 Level Up</button>
+      </div>
+    </section>
+
+    <!-- 2026 TIMELINE -->
+    <section id="timeline" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">BİR YILIN ÖZETİ</span>
+          <h2>2026 Meme Zaman Tüneli</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">OCAK - MART 2026</div>
+          <div class="tl-card">
+            <h3>🧠 İtalyan Brainrot &amp; OIIA Kedi Çağı</h3>
+            <p>Tralalero Tralala, Tung Tung Sahur ve sonsuza dek dönen OIIA kedisi interneti ele geçirdi.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">NİSAN - HAZİRAN 2026</div>
+          <div class="tl-card">
+            <h3>🤖 Her Şey Yapay Zeka Oldu Memeleri</h3>
+            <p>"Bu gerçek mi yoksa AI mı?" şüphesi, prompt mühendisi şakaları ve robot kedi videoları patladı.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">TEMMUZ - EYLÜL 2026</div>
+          <div class="tl-card">
+            <h3>🎮 "GTA VI Çıkmadan Önce..."</h3>
+            <p>Dünyadaki her absürt olayın başına "We got X before GTA 6" yazılmaya devam etti.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">EKİM - ARALIK 2026</div>
+          <div class="tl-card">
+            <h3>👑 MIRAC SARICICEK Evreni Kuruldu</h3>
+            <p>2026'nın son gecesinde dünyadaki tüm memeler Mirac Saricicek merkezinde birleşti.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>MIRAC SARICICEK</strong> • 2026 Dünya Meme Evreni • Tüm memeler tek merkezde ✦
+    </p>
+  </footer>
+
+  <!-- Meme Detail Modal -->
+  <div id="meme-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Kapat">✕</button>
+      <div id="modal-visual" class="modal-visual"></div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span id="modal-cat" class="badge"></span>
+          <span id="modal-year" class="year-tag"></span>
+        </div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="modal-lore-box">
+          <strong>2026 Durumu &amp; Hikayesi:</strong>
+          <p id="modal-lore"></p>
+        </div>
+        <div id="modal-tags" class="tags"></div>
+        <div class="modal-actions">
+          <button id="modal-upvote" class="btn btn-aura" type="button">🔥 Aura Ver (+100)</button>
+          <button id="modal-copy" class="btn btn-secondary" type="button">📋 Memeyi Kopyala</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="memes-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
